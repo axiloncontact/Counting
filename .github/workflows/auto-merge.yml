@@ -1,4 +1,5 @@
-name: Enable PR Auto Merge
+
+name: Auto Merge PR
 
 on:
   pull_request:
@@ -13,14 +14,11 @@ permissions:
   pull-requests: write
 
 jobs:
-  enable-automerge:
+  automerge:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Enable Pull Request Auto Merge
+      - name: Enable Auto Merge
         uses: peter-evans/enable-pull-request-automerge@v3
-        env:
-          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
         with:
           token: ${{ secrets.AUTO_MERGE_TOKEN }}
           pull-request-number: ${{ github.event.pull_request.number }}
