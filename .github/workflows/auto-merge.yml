@@ -1,4 +1,3 @@
-
 name: Enable PR Auto Merge
 
 on:
@@ -20,7 +19,9 @@ jobs:
     steps:
       - name: Enable Pull Request Auto Merge
         uses: peter-evans/enable-pull-request-automerge@v3
+        env:
+          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
         with:
-          token: ${{ secrets.AUTOMERGE_TOKEN }}
+          token: ${{ secrets.AUTO_MERGE_TOKEN }}
           pull-request-number: ${{ github.event.pull_request.number }}
           merge-method: merge
