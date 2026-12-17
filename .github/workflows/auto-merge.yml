@@ -1,21 +1,35 @@
 
-name: Auto Merge PR
+name: Auto Merge
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+      - edited
+  pull_request_review:
+    types: [submitted]
+  check_suite:
+    types: [completed]
+  status: {}
 
 permissions:
   contents: write
   pull-requests: write
 
 jobs:
-  auto-merge:
+  automerge:
     runs-on: ubuntu-latest
     steps:
-      - name: Merge Pull Request
+      - name: Auto Merge
+        uses: pascalgn/automerge-action@v0.16.4
         env:
-          GH_TOKEN: ${{ secrets.AUTO_MERGE_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-        run: |
-          gh pr merge "$PR_URL" --merge
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MERGE_LABELS: ""
+          MERGE_METHOD: merge
+          MERGE_REQUIRED_APPROVALS: "0"
+          MERGE_RETRIES: "6"
+          MERGE_RETRY_SLEEP: "5000"
+          MERGE_ERROR_FAIL: "true"
